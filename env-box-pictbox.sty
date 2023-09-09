@@ -65,28 +65,43 @@
 
 \makeatletter
 
+\ifdefined\DefCtxVar
+\else
 \newcommand{\DefCtxVar}[3]{%
   \expandafter\def\csname #1@#2\endcsname{#3}
 }
+\fi
 
+\ifdefined\DefLenCtxVar
+\else
 \newcommand{\DefLenCtxVar}[2]{%
   % Usar el parámetro como nombre de la variable local
     \expandafter\newlength\csname #1@#2\endcsname  
     %\@latex@warning{************** \csname #1@#2\endcsname **************}
 }
+\fi
 
+\ifdefined\SetLenCtxVar
+\else
 \newcommand{\SetLenCtxVar}[3]{%
   % Usar el parámetro como nombre de la variable local
     \csname #1@#2\endcsname=#3
 }
+\fi
 
+\ifdefined\DatCtxVar
+\else
 \newcommand{\DatCtxVar}[2]{%
   \csname #1@#2\endcsname
 }
+\fi
 
+\ifdefined\SetCounterReferenceFormat
+\else
 \newcommand{\SetCounterReferenceFormat}[1]{%
   \expandafter\def\csname the#1\endcsname{\noexpand\thesection.\noexpand\arabic{#1}}
 }
+\fi
 
 \newcommand{\NewEnvBoxPictBoxGlobal}[4][,]
 {
