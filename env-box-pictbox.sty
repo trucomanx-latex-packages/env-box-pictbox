@@ -112,6 +112,7 @@
 \define@key{NewEnvBoxPictBoxGlobalKeys}{BackColor}{\DefCtxVar{#2}{BackColorDat}{##1}}
 \define@key{NewEnvBoxPictBoxGlobalKeys}{FrameColor}{\DefCtxVar{#2}{FrameColorDat}{##1}}
 \define@key{NewEnvBoxPictBoxGlobalKeys}{TitleColor}{\DefCtxVar{#2}{TitleColorDat}{##1}}
+\define@key{NewEnvBoxPictBoxGlobalKeys}{PreTitleColor}{\DefCtxVar{#2}{PreTitleColorDat}{##1}}
 \define@key{NewEnvBoxPictBoxGlobalKeys}{TitleFont}{\DefCtxVar{#2}{TitleFontDat}{##1}}
 \define@key{NewEnvBoxPictBoxGlobalKeys}{PreTitleName}{\DefCtxVar{#2}{PreTitleNameDat}{##1}}
 \define@key{NewEnvBoxPictBoxGlobalKeys}{LeftRuleLength}{\SetLenCtxVar{#2}{LeftRuleLengthDat}{##1}}
@@ -125,6 +126,7 @@
 
 \setkeys{NewEnvBoxPictBoxGlobalKeys}{
 PreTitleName=BoxPictBox,
+PreTitleColor=white,
 CounterWith=section,
 BackColor=gray!5,
 FrameColor=red!30!black,
@@ -177,7 +179,7 @@ number within=\DatCtxVar{#2}{CounterWithDat}
   before={\vspace{\DatCtxVar{#2}{BeforeSpaceLengthDat}}},
   after={\vspace{\DatCtxVar{#2}{AfterSpaceLengthDat}}},
   %
-  underlay unbroken and first={\node[below,text=white,font=\DatCtxVar{#2}{TitleFontDat},align=center]
+  underlay unbroken and first={\node[below,text=\DatCtxVar{#2}{PreTitleColorDat},font=\DatCtxVar{#2}{TitleFontDat},align=center]
     at ([xshift=-0.5\DatCtxVar{#2}{LeftRuleLengthDat}+1.5\DatCtxVar{#2}{ThicknessLengthDat},yshift=-1mm]interior.north west) {%
     \begin{minipage}{0.98\DatCtxVar{#2}{LeftRuleLengthDat}}
     \centering
