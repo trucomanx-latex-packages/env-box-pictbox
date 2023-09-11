@@ -121,6 +121,11 @@
 \define@key{NewEnvBoxPictBoxGlobalKeys}{BeforeSpaceLength}{\DefCtxVar{#2}{BeforeSpaceLengthDat}{##1}}
 \define@key{NewEnvBoxPictBoxGlobalKeys}{AfterSpaceLength}{\DefCtxVar{#2}{AfterSpaceLengthDat}{##1}}
 \define@key{NewEnvBoxPictBoxGlobalKeys}{ImageObject}{\DefCtxVar{#2}{ImageObjectDat}{##1}}
+%
+\define@key{NewEnvBoxPictBoxGlobalKeys}{LeftPaddingLength}{\DefCtxVar{#2}{LeftPaddingLengthDat}{##1}}
+\define@key{NewEnvBoxPictBoxGlobalKeys}{RightPaddingLength}{\DefCtxVar{#2}{RightPaddingLengthDat}{##1}}
+\define@key{NewEnvBoxPictBoxGlobalKeys}{TopPaddingLength}{\DefCtxVar{#2}{TopPaddingLengthDat}{##1}}
+\define@key{NewEnvBoxPictBoxGlobalKeys}{BottomPaddingLength}{\DefCtxVar{#2}{BottomPaddingLengthDat}{##1}}
 
 
 
@@ -137,7 +142,11 @@ ArcLength=0pt,
 ThicknessLength=1.5pt,
 BeforeSpaceLength=0pt,
 AfterSpaceLength=0pt,
-ImageObject={}
+ImageObject={},
+LeftPaddingLength=1ex,
+RightPaddingLength=1ex,
+TopPaddingLength=1ex,
+BottomPaddingLength=1ex
 }
 
 \setkeys{NewEnvBoxPictBoxGlobalKeys}{#1}%
@@ -175,6 +184,11 @@ number within=\DatCtxVar{#2}{CounterWithDat}
   toprule=\DatCtxVar{#2}{ThicknessLengthDat}, 
   rightrule=\DatCtxVar{#2}{ThicknessLengthDat}, 
   bottomrule=\DatCtxVar{#2}{ThicknessLengthDat},
+  %
+  left=\DatCtxVar{#2}{LeftPaddingLengthDat},
+  right=\DatCtxVar{#2}{RightPaddingLengthDat},
+  top=\DatCtxVar{#2}{TopPaddingLengthDat},
+  bottom=\DatCtxVar{#2}{BottomPaddingLengthDat},
   %
   before={\vspace{\DatCtxVar{#2}{BeforeSpaceLengthDat}}},
   after={\vspace{\DatCtxVar{#2}{AfterSpaceLengthDat}}},
