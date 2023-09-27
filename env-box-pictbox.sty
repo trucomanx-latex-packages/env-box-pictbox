@@ -210,13 +210,13 @@ number within=\DatCtxVar{#2}{CounterWith}
   underlay unbroken and first={\node[below,text=\DatCtxVar{#2}{PreTitleColor},font=\DatCtxVar{#2}{TitleFont},align=center]
     at ([xshift=-0.5\DatCtxVar{#2}{LeftRuleLength}+1.5\DatCtxVar{#2}{ThicknessLength},yshift=-1mm]interior.north west) {%
     \begin{minipage}{0.98\DatCtxVar{#2}{LeftRuleLength}}
-    \centering
-    \ifthenelse{\equal{\DatCtxVar{#2}{PreTitleShow}}{true}}
+\centering
+\ifthenelse{\equal{\DatCtxVar{#2}{PreTitleShow}}{true}}
 {
 \DatCtxVar{#2}{PreTitleName}\\
 \thetcbcounter\\
 }{}
-    \DatCtxVar{#2}{ImageObject}
+\DatCtxVar{#2}{ImageObject}
     \end{minipage}
     };},
   code={
