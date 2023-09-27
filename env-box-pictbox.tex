@@ -1,12 +1,42 @@
 \documentclass[a4paper,10pt]{article}
 \usepackage[utf8]{inputenc}
 
+\usepackage{listings}
+\usepackage{xcolor}
+
+% Configuração do ambiente listings
+\lstdefinestyle{mystyle}{
+  basicstyle=\ttfamily,
+  language=[LaTeX]TeX,
+  breaklines=true,
+  columns=fullflexible,
+  frame=none,%L,%none,%single
+  numbers=none, 
+  backgroundcolor=\color{gray!10},
+  %numbers=left,
+  %numberstyle=\tiny,
+  keywordstyle=\color{green!50!black},
+  commentstyle=\color{magenta}, 
+  %stringstyle=\color{orange},
+  %identifierstyle=\color{blue},
+  %xleftmargin=2ex,
+  %xrightmargin=2ex,
+  classoffset=1,
+  morekeywords={NewEnvBoxPictBoxGlobal,DefCtxVar,SetLenCtxVar},
+  keywordstyle=\color{red!50!black},
+  classoffset=2,
+  morekeywords={lipsum,tcblistof,ding},
+  keywordstyle=\color{blue!50!black},
+  classoffset=0,
+}
+
 \usepackage{env-box-pictbox}
 \usepackage{lipsum}
 \usepackage{comment}
 \usepackage[margin=25mm]{geometry}
 \usepackage{graphicx}
 \usepackage{mdframed}
+\usepackage{wrapfig}
 
 %opening
 \title{env-box-pictbox package}
@@ -58,57 +88,45 @@ Put the env-box-pictbox.sty file in any of these locations
 \begin{itemize}
 \item Put the \texttt{env-box-pictbox.sty} file in the same path of main tex file, or.
 \item Execute the commmand:
-\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
-\begin{verbatim}
+\begin{lstlisting}[style=mystyle]
 kpsewhich -var-value=TEXMFHOME
-\end{verbatim}
-\end{mdframed}
+\end{lstlisting}
 and this returns the path of local tex files. By example, if returns 
-\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
-\begin{verbatim}
+\begin{lstlisting}[style=mystyle]
 /home/username/texmf
-\end{verbatim}
-\end{mdframed}
+\end{lstlisting}
 then, put the \texttt{env-box-pictbox.sty} file in the directory.
-\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
-\begin{verbatim}
+\begin{lstlisting}[style=mystyle]
 /home/username/texmf/tex/latex/env-box-pictbox/env-box-pictbox.sty
-\end{verbatim}
-\end{mdframed}
+\end{lstlisting}
 \end{itemize}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Install and compile when we use a custom path}
 If we put the \texttt{env-box-pictbox.sty} style file in the path \texttt{/path/of/styles}.
 Then, we need follow the next steps to compile the \texttt{maincode.tex} main tex file that use the \verb|\usepackage{env-box-pictbox}| code.
-\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
-\begin{verbatim}
+\begin{lstlisting}[style=mystyle]
 export TEXINPUTS=/path/of/styles:$TEXINPUTS
 pdflatex maincode
 pdflatex maincode
 pdflatex maincode
-\end{verbatim}
-\end{mdframed}
+\end{lstlisting}
 The last commands are executed from the path of \texttt{maincode.tex} file.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Load the package}
 To load the package use the next command in the preamble of main tex document.
-\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
-\begin{verbatim}
+\begin{lstlisting}[style=mystyle]
 \usepackage{env-box-pictbox}
-\end{verbatim}
-\end{mdframed}
+\end{lstlisting}
 
 The command \texttt{usepackage} find the \texttt{env-box-pictbox.sty} file 
 in the directories listed in the Section \ref{sec:install}.
 By other side, if we locate the \texttt{env-box-pictbox.sty} file in
 \texttt{/some/path}, then we can load the package using the next command.
-\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
-\begin{verbatim}
+\begin{lstlisting}[style=mystyle]
 \usepackage{/some/path/env-box-pictbox}
-\end{verbatim}
-\end{mdframed}
+\end{lstlisting}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -122,13 +140,11 @@ a counter name \texttt{TheoremPictBox} \texttt{Counter},
 a file extension name \texttt{TheoremPictBoxListingExt} and 
 pre-title name \texttt{Theorem}.
 
-\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
-\begin{verbatim}
+\begin{lstlisting}[style=mystyle]
 \NewEnvBoxPictBoxGlobal[
     PreTitleName=THEOREM,
 ]{theorem-pictbox}{TheoremPictBoxCounter}{TheoremPictBoxListingExt}
-\end{verbatim}
-\end{mdframed}
+\end{lstlisting}
 
 %%
 
@@ -137,8 +153,7 @@ a counter name \texttt{Definition} \texttt{PictBoxCounter},
 a file extension name \texttt{DefinitionPictBoxListingExt} and 
 pre-title name \texttt{Definition}.
 
-\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
-\begin{verbatim}
+\begin{lstlisting}[style=mystyle]
 \NewEnvBoxPictBoxGlobal[
     PreTitleName=DEFINITION,
     CounterWith=section,
@@ -154,8 +169,7 @@ pre-title name \texttt{Definition}.
     AfterSpaceLength=0pt,
     ImageObject={\vspace{1ex}\includegraphics[width=0.25\textwidth]{pencil.png}},
 ]{definition-pictbox}{DefinitionPictBoxCounter}{DefinitionPictBoxListingExt}
-\end{verbatim}
-\end{mdframed}
+\end{lstlisting}
 
 
 
@@ -166,13 +180,11 @@ Some examples will be presented in this section.
 %
 
 The next code shows the use of \texttt{theorem-pictbox} enviroment.
-\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
-\begin{verbatim}
+\begin{lstlisting}[style=mystyle]
 \begin{theorem-pictbox}
 \lipsum[1][1-5]
 \end{theorem-pictbox}
-\end{verbatim}
-\end{mdframed}
+\end{lstlisting}
 
 \begin{theorem-pictbox}
 \lipsum[1][1-5]
@@ -182,13 +194,11 @@ The next code shows the use of \texttt{theorem-pictbox} enviroment.
 
 
 The next code shows the use of \texttt{definition-pictbox} enviroment.
-\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
-\begin{verbatim}
+\begin{lstlisting}[style=mystyle]
 \begin{definition-pictbox}
 \lipsum[1][1-3]
 \end{definition-pictbox}
-\end{verbatim}
-\end{mdframed}
+\end{lstlisting}
 
 \begin{definition-pictbox}
 \lipsum[1][1-3]
@@ -198,14 +208,12 @@ The next code shows the use of \texttt{definition-pictbox} enviroment.
 
 The Theorem \ref{theo:A} shows the use of \texttt{theorem-pictbox} 
 enviroment with title and reference label.
-\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
-\begin{verbatim}
+\begin{lstlisting}[style=mystyle]
 \begin{theorem-pictbox}[Theorem with title and reference]
 \label{theo:A}
 \lipsum[1][1-3]
 \end{theorem-pictbox}
-\end{verbatim}
-\end{mdframed}
+\end{lstlisting}
 
 \begin{theorem-pictbox}[Theorem with title and reference]
 \label{theo:A}
@@ -214,39 +222,70 @@ enviroment with title and reference label.
 
 The Definition \ref{def:A} shows the use of \texttt{definition-pictbox} 
 enviroment with title and reference label.
-\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
-\begin{verbatim}
+\begin{lstlisting}[style=mystyle]
 \begin{definition-pictbox}[Definition with title and reference]
 \label{def:A}
 \lipsum[1][1-3]
 \end{definition-pictbox}
-\end{verbatim}
-\end{mdframed}
+\end{lstlisting}
 
 \begin{definition-pictbox}[Definition with title and reference]
 \label{def:A}
 \lipsum[1][1-3]
 \end{definition-pictbox}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Using an environment inside a wrapfigure}
+Some examples of env-box-pictbox inside a wrapfigure will be presented in this section.
+The code presented in this section need use the next package:
+\begin{lstlisting}[style=mystyle]
+\usepackage{wrapfig}
+\end{lstlisting}
 
+The next code shows the use of \texttt{definition-pictbox} 
+environment inside a \texttt{wrapfigure}.
+Additionally, the \texttt{definition-pictbox} 
+environment was configured as not breakable.
+
+\begin{lstlisting}[style=mystyle]
+\DefCtxVar{definition-pictbox}{Breakable}{false}
+\SetLenCtxVar{definition-pictbox}{BeforeSpaceLength}{-2ex}
+
+\begin{wrapfigure}{r}{0.5\textwidth}
+\begin{definition-pictbox}[Information with title and reference]
+\label{inf:D}
+\lipsum[1][1-3]
+\end{definition-pictbox}
+\end{wrapfigure}
+The text, that ...
+\end{lstlisting}
+
+\DefCtxVar{definition-pictbox}{Breakable}{false}
+\SetLenCtxVar{definition-pictbox}{BeforeSpaceLength}{-2ex}
+
+\begin{wrapfigure}{r}{0.5\textwidth}
+\begin{definition-pictbox}[Information with title and reference]
+\label{inf:D}
+\lipsum[1][1-3]
+\end{definition-pictbox}
+\end{wrapfigure}
+The text, that wrap the Definition \ref{inf:D}, was created with \verb|\lipsum[1]|: \lipsum[1]
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Listing the enviroment}
 
 The next code shows the use of listing of the \texttt{theorem-pictbox} environment;
 the listing is shown like  a non numbered section,
 this by the use of command \texttt{section*}.
-\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
-\begin{verbatim}
+\begin{lstlisting}[style=mystyle]
 \tcblistof[\section*]{TheoremPictBoxListingExt}{List of theorem-pictbox}
-\end{verbatim}
-\end{mdframed}
+\end{lstlisting}
 
 \tcblistof[\section*]{TheoremPictBoxListingExt}{List of theorem-pictbox}
 
-\begin{mdframed}[linecolor=green!4,backgroundcolor=green!4]
-\begin{verbatim}
+\begin{lstlisting}[style=mystyle]
 \tcblistof[\section*]{DefinitionPictBoxListingExt}{List of definition-pictbox}
-\end{verbatim}
-\end{mdframed}
+\end{lstlisting}
 \tcblistof[\section*]{DefinitionPictBoxListingExt}{List of definition-pictbox}
 
 
