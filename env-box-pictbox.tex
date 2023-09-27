@@ -57,9 +57,10 @@ BackColor=white,
 FrameColor=green!30!black,
 TitleColor=green!30!black,
 PreTitleColor=gray!10,
+PreTitleShow=true,
 TitleFont=\bfseries,
 LeftRuleLength=30mm,
-ArcLength=0pt,
+ArcLength=4pt,
 ThicknessLength=1pt,
 BeforeSpaceLength=0pt,
 AfterSpaceLength=0.5ex,
@@ -162,9 +163,10 @@ pre-title name \texttt{Definition}.
     FrameColor=green!30!black,
     TitleColor=green!30!black,
     PreTitleColor=gray!10,
+    PreTitleShow=true,
     TitleFont=\bfseries,
     LeftRuleLength=30mm,
-    ArcLength=0pt,
+    ArcLength=4pt,
     ThicknessLength=1pt,
     BeforeSpaceLength=0pt,
     AfterSpaceLength=0.5ex,
@@ -256,6 +258,7 @@ environment was configured as not breakable.
 \begin{lstlisting}[style=mystyle]
 \DefCtxVar{definition-pictbox}{Breakable}{false}
 \SetLenCtxVar{definition-pictbox}{BeforeSpaceLength}{-2ex}
+\DefCtxVar{definition-pictbox}{PreTitleShow}{false}
 
 \begin{wrapfigure}{r}{0.5\textwidth}
 \begin{definition-pictbox}[Information with title and reference]
@@ -268,6 +271,7 @@ The text, that ...
 
 \DefCtxVar{definition-pictbox}{Breakable}{false}
 \SetLenCtxVar{definition-pictbox}{BeforeSpaceLength}{-2ex}
+\DefCtxVar{definition-pictbox}{PreTitleShow}{false}
 
 \begin{wrapfigure}{r}{0.5\textwidth}
 \begin{definition-pictbox}[Information with title and reference]

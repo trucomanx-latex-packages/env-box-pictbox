@@ -121,8 +121,9 @@
 \define@key{NewEnvBoxPictBoxGlobalKeys}{BackColor}{\DefCtxVar{#2}{BackColor}{##1}}
 \define@key{NewEnvBoxPictBoxGlobalKeys}{FrameColor}{\DefCtxVar{#2}{FrameColor}{##1}}
 \define@key{NewEnvBoxPictBoxGlobalKeys}{TitleColor}{\DefCtxVar{#2}{TitleColor}{##1}}
-\define@key{NewEnvBoxPictBoxGlobalKeys}{PreTitleColor}{\DefCtxVar{#2}{PreTitleColor}{##1}}
 \define@key{NewEnvBoxPictBoxGlobalKeys}{TitleFont}{\DefCtxVar{#2}{TitleFont}{##1}}
+\define@key{NewEnvBoxPictBoxGlobalKeys}{PreTitleColor}{\DefCtxVar{#2}{PreTitleColor}{##1}}
+\define@key{NewEnvBoxPictBoxGlobalKeys}{PreTitleShow}{\DefCtxVar{#2}{PreTitleShow}{##1}}
 \define@key{NewEnvBoxPictBoxGlobalKeys}{PreTitleName}{\DefCtxVar{#2}{PreTitleName}{##1}}
 \define@key{NewEnvBoxPictBoxGlobalKeys}{ImageObject}{\DefCtxVar{#2}{ImageObject}{##1}}
 %
@@ -142,6 +143,7 @@
 \setkeys{NewEnvBoxPictBoxGlobalKeys}{
 PreTitleName=BoxPictBox,
 PreTitleColor=white,
+PreTitleShow=true,
 CounterWith=section,
 BackColor=gray!5,
 FrameColor=red!30!black,
@@ -209,8 +211,11 @@ number within=\DatCtxVar{#2}{CounterWith}
     at ([xshift=-0.5\DatCtxVar{#2}{LeftRuleLength}+1.5\DatCtxVar{#2}{ThicknessLength},yshift=-1mm]interior.north west) {%
     \begin{minipage}{0.98\DatCtxVar{#2}{LeftRuleLength}}
     \centering
-    \DatCtxVar{#2}{PreTitleName}\\
-    \thetcbcounter\\
+    \ifthenelse{\equal{\DatCtxVar{#2}{PreTitleShow}}{true}}
+{
+\DatCtxVar{#2}{PreTitleName}\\
+\thetcbcounter\\
+}{}
     \DatCtxVar{#2}{ImageObject}
     \end{minipage}
     };},
