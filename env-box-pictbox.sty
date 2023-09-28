@@ -116,6 +116,7 @@
 \DefLenCtxVar{#2}{TopPaddingLength}
 \DefLenCtxVar{#2}{BottomPaddingLength}
 
+\define@key{NewEnvBoxPictBoxGlobalKeys}{ShadowColor}{\DefCtxVar{#2}{ShadowColor}{##1}}
 \define@key{NewEnvBoxPictBoxGlobalKeys}{Breakable}{\DefCtxVar{#2}{Breakable}{##1}}
 \define@key{NewEnvBoxPictBoxGlobalKeys}{CounterWith}{\DefCtxVar{#2}{CounterWith}{##1}}
 \define@key{NewEnvBoxPictBoxGlobalKeys}{BackColor}{\DefCtxVar{#2}{BackColor}{##1}}
@@ -151,6 +152,7 @@ TitleColor=red!30!black,
 TitleFont=\bfseries,
 LeftRuleLength=24mm,
 ArcLength=0pt,
+ShadowColor=white,
 ThicknessLength=1.5pt,
 BeforeSpaceLength=0pt,
 AfterSpaceLength=0pt,
@@ -199,6 +201,8 @@ number within=\DatCtxVar{#2}{CounterWith}
   rightrule=\DatCtxVar{#2}{ThicknessLength}, 
   bottomrule=\DatCtxVar{#2}{ThicknessLength},
   %
+  drop fuzzy shadow=\DatCtxVar{#2}{ShadowColor},
+  %
   left=\DatCtxVar{#2}{LeftPaddingLength},
   right=\DatCtxVar{#2}{RightPaddingLength},
   top=\DatCtxVar{#2}{TopPaddingLength},
@@ -218,7 +222,7 @@ number within=\DatCtxVar{#2}{CounterWith}
 }{}
 \centering
 \DatCtxVar{#2}{ImageObject}
-    \end{minipage}
+\end{minipage}
     };},
   code={
   \ifthenelse{\equal{\DatCtxVar{#2}{ArcLength}}{0pt}}
